@@ -1,15 +1,14 @@
-use bevy::prelude::*;
 use crate::game::{
     fighter::fighter::{Fighter, PlayerID},
     game::GameState,
 };
+use bevy::prelude::*;
 
 pub struct UIPlugin;
 
 impl Plugin for UIPlugin {
     fn build(&self, app: &mut App) {
-        app
-            .add_systems(OnEnter(GameState::Fighting), setup_ui)
+        app.add_systems(OnEnter(GameState::Fighting), setup_ui)
             .add_systems(
                 Update,
                 (update_health_bars, update_health_text).run_if(in_state(GameState::Fighting)),
@@ -21,6 +20,7 @@ impl Plugin for UIPlugin {
 
 #[derive(Component)]
 struct HealthBar {
+    #[allow(dead_code)]
     player_id: PlayerID,
 }
 
@@ -72,255 +72,330 @@ fn setup_ui(mut commands: Commands) {
                         height: Val::Px(120.0),
                         justify_content: JustifyContent::SpaceBetween,
                         align_items: AlignItems::Start,
-                        padding: UiRect::new(Val::Px(20.0), Val::Px(20.0), Val::Px(15.0), Val::Px(0.0)),
+                        padding: UiRect::new(
+                            Val::Px(20.0),
+                            Val::Px(20.0),
+                            Val::Px(15.0),
+                            Val::Px(0.0),
+                        ),
                         ..default()
                     },
                     BackgroundColor(Color::NONE),
                 ))
                 .with_children(|top_bar| {
                     // ========== PLAYER 1 HEALTH BANNER (LEFT) ==========
-                    top_bar.spawn((
-                        Node {
-                            width: Val::Px(450.0),
-                            flex_direction: FlexDirection::Row,
-                            align_items: AlignItems::Start,
-                            ..default()
-                        },
-                        BackgroundColor(Color::NONE),
-                    )).with_children(|banner| {
-                        // Portrait frame
-                        banner.spawn((
+                    top_bar
+                        .spawn((
                             Node {
-                                width: Val::Px(70.0),
-                                height: Val::Px(70.0),
-                                border: UiRect::all(Val::Px(4.0)),
-                                justify_content: JustifyContent::Center,
-                                align_items: AlignItems::Center,
-                                ..default()
-                            },
-                            BackgroundColor(Color::srgb(0.1, 0.08, 0.05)),
-                            BorderColor(BANNER_GOLD),
-                        )).with_children(|portrait| {
-                            portrait.spawn((
-                                Node {
-                                    width: Val::Px(58.0),
-                                    height: Val::Px(58.0),
-                                    justify_content: JustifyContent::Center,
-                                    align_items: AlignItems::Center,
-                                    ..default()
-                                },
-                                BackgroundColor(BANNER_DARK_GOLD),
-                            )).with_children(|inner| {
-                                inner.spawn((
-                                    Text::new("P1"),
-                                    TextFont { font_size: 24.0, ..default() },
-                                    TextColor(Color::WHITE),
-                                ));
-                            });
-                        });
-
-                        // Health section
-                        banner.spawn((
-                            Node {
-                                flex_direction: FlexDirection::Column,
-                                width: Val::Px(360.0),
-                                margin: UiRect::left(Val::Px(8.0)),
+                                width: Val::Px(450.0),
+                                flex_direction: FlexDirection::Row,
+                                align_items: AlignItems::Start,
                                 ..default()
                             },
                             BackgroundColor(Color::NONE),
-                        )).with_children(|health_section| {
-                            // Name banner
-                            health_section.spawn((
-                                Node {
-                                    width: Val::Percent(100.0),
-                                    height: Val::Px(28.0),
-                                    justify_content: JustifyContent::FlexStart,
-                                    align_items: AlignItems::Center,
-                                    padding: UiRect::horizontal(Val::Px(10.0)),
-                                    ..default()
-                                },
-                                BackgroundColor(BANNER_GOLD),
-                            )).with_children(|name_bar| {
-                                name_bar.spawn((
-                                    Text::new("SHADOW"),
-                                    TextFont { font_size: 18.0, ..default() },
-                                    TextColor(Color::srgb(0.15, 0.1, 0.05)),
-                                    PlayerNameText { player_id: PlayerID::Player1 },
-                                ));
-                            });
-
-                            // Health bar
-                            health_section.spawn((
-                                Node {
-                                    width: Val::Percent(100.0),
-                                    height: Val::Px(32.0),
-                                    border: UiRect::all(Val::Px(3.0)),
-                                    margin: UiRect::top(Val::Px(4.0)),
-                                    overflow: Overflow::clip(),
-                                    ..default()
-                                },
-                                BackgroundColor(HEALTH_BG),
-                                BorderColor(BANNER_DARK_GOLD),
-                                HealthBar { player_id: PlayerID::Player1 },
-                            )).with_children(|health_bg| {
-                                health_bg.spawn((
+                        ))
+                        .with_children(|banner| {
+                            // Portrait frame
+                            banner
+                                .spawn((
                                     Node {
-                                        width: Val::Percent(100.0),
-                                        height: Val::Percent(100.0),
+                                        width: Val::Px(70.0),
+                                        height: Val::Px(70.0),
+                                        border: UiRect::all(Val::Px(4.0)),
+                                        justify_content: JustifyContent::Center,
+                                        align_items: AlignItems::Center,
                                         ..default()
                                     },
-                                    BackgroundColor(HEALTH_RED),
-                                    HealthBarFill { player_id: PlayerID::Player1 },
-                                ));
-                            });
+                                    BackgroundColor(Color::srgb(0.1, 0.08, 0.05)),
+                                    BorderColor(BANNER_GOLD),
+                                ))
+                                .with_children(|portrait| {
+                                    portrait
+                                        .spawn((
+                                            Node {
+                                                width: Val::Px(58.0),
+                                                height: Val::Px(58.0),
+                                                justify_content: JustifyContent::Center,
+                                                align_items: AlignItems::Center,
+                                                ..default()
+                                            },
+                                            BackgroundColor(BANNER_DARK_GOLD),
+                                        ))
+                                        .with_children(|inner| {
+                                            inner.spawn((
+                                                Text::new("P1"),
+                                                TextFont {
+                                                    font_size: 24.0,
+                                                    ..default()
+                                                },
+                                                TextColor(Color::WHITE),
+                                            ));
+                                        });
+                                });
 
-                            // HP text
-                            health_section.spawn((
-                                Node {
-                                    width: Val::Percent(100.0),
-                                    justify_content: JustifyContent::FlexStart,
-                                    margin: UiRect::top(Val::Px(2.0)),
-                                    ..default()
-                                },
-                                BackgroundColor(Color::NONE),
-                            )).with_children(|hp_row| {
-                                hp_row.spawn((
-                                    Text::new("129 HP"),
-                                    TextFont { font_size: 16.0, ..default() },
-                                    TextColor(TEXT_GOLD),
-                                    HealthText { player_id: PlayerID::Player1 },
-                                ));
-                            });
+                            // Health section
+                            banner
+                                .spawn((
+                                    Node {
+                                        flex_direction: FlexDirection::Column,
+                                        width: Val::Px(360.0),
+                                        margin: UiRect::left(Val::Px(8.0)),
+                                        ..default()
+                                    },
+                                    BackgroundColor(Color::NONE),
+                                ))
+                                .with_children(|health_section| {
+                                    // Name banner
+                                    health_section
+                                        .spawn((
+                                            Node {
+                                                width: Val::Percent(100.0),
+                                                height: Val::Px(28.0),
+                                                justify_content: JustifyContent::FlexStart,
+                                                align_items: AlignItems::Center,
+                                                padding: UiRect::horizontal(Val::Px(10.0)),
+                                                ..default()
+                                            },
+                                            BackgroundColor(BANNER_GOLD),
+                                        ))
+                                        .with_children(|name_bar| {
+                                            name_bar.spawn((
+                                                Text::new("SHADOW"),
+                                                TextFont {
+                                                    font_size: 18.0,
+                                                    ..default()
+                                                },
+                                                TextColor(Color::srgb(0.15, 0.1, 0.05)),
+                                                PlayerNameText {
+                                                    player_id: PlayerID::Player1,
+                                                },
+                                            ));
+                                        });
+
+                                    // Health bar
+                                    health_section
+                                        .spawn((
+                                            Node {
+                                                width: Val::Percent(100.0),
+                                                height: Val::Px(32.0),
+                                                border: UiRect::all(Val::Px(3.0)),
+                                                margin: UiRect::top(Val::Px(4.0)),
+                                                overflow: Overflow::clip(),
+                                                ..default()
+                                            },
+                                            BackgroundColor(HEALTH_BG),
+                                            BorderColor(BANNER_DARK_GOLD),
+                                            HealthBar {
+                                                player_id: PlayerID::Player1,
+                                            },
+                                        ))
+                                        .with_children(|health_bg| {
+                                            health_bg.spawn((
+                                                Node {
+                                                    width: Val::Percent(100.0),
+                                                    height: Val::Percent(100.0),
+                                                    ..default()
+                                                },
+                                                BackgroundColor(HEALTH_RED),
+                                                HealthBarFill {
+                                                    player_id: PlayerID::Player1,
+                                                },
+                                            ));
+                                        });
+
+                                    // HP text
+                                    health_section
+                                        .spawn((
+                                            Node {
+                                                width: Val::Percent(100.0),
+                                                justify_content: JustifyContent::FlexStart,
+                                                margin: UiRect::top(Val::Px(2.0)),
+                                                ..default()
+                                            },
+                                            BackgroundColor(Color::NONE),
+                                        ))
+                                        .with_children(|hp_row| {
+                                            hp_row.spawn((
+                                                Text::new("129 HP"),
+                                                TextFont {
+                                                    font_size: 16.0,
+                                                    ..default()
+                                                },
+                                                TextColor(TEXT_GOLD),
+                                                HealthText {
+                                                    player_id: PlayerID::Player1,
+                                                },
+                                            ));
+                                        });
+                                });
                         });
-                    });
 
                     // VS text in center
                     top_bar.spawn((
                         Text::new("VS"),
-                        TextFont { font_size: 36.0, ..default() },
+                        TextFont {
+                            font_size: 36.0,
+                            ..default()
+                        },
                         TextColor(TEXT_GOLD),
                         Node {
-                            margin: UiRect::new(Val::Px(10.0), Val::Px(10.0), Val::Px(30.0), Val::Px(0.0)),
+                            margin: UiRect::new(
+                                Val::Px(10.0),
+                                Val::Px(10.0),
+                                Val::Px(30.0),
+                                Val::Px(0.0),
+                            ),
                             ..default()
                         },
                     ));
 
                     // ========== PLAYER 2 HEALTH BANNER (RIGHT) ==========
-                    top_bar.spawn((
-                        Node {
-                            width: Val::Px(450.0),
-                            flex_direction: FlexDirection::RowReverse,
-                            align_items: AlignItems::Start,
-                            ..default()
-                        },
-                        BackgroundColor(Color::NONE),
-                    )).with_children(|banner| {
-                        // Portrait frame
-                        banner.spawn((
+                    top_bar
+                        .spawn((
                             Node {
-                                width: Val::Px(70.0),
-                                height: Val::Px(70.0),
-                                border: UiRect::all(Val::Px(4.0)),
-                                justify_content: JustifyContent::Center,
-                                align_items: AlignItems::Center,
-                                ..default()
-                            },
-                            BackgroundColor(Color::srgb(0.1, 0.08, 0.05)),
-                            BorderColor(BANNER_GOLD),
-                        )).with_children(|portrait| {
-                            portrait.spawn((
-                                Node {
-                                    width: Val::Px(58.0),
-                                    height: Val::Px(58.0),
-                                    justify_content: JustifyContent::Center,
-                                    align_items: AlignItems::Center,
-                                    ..default()
-                                },
-                                BackgroundColor(BANNER_DARK_GOLD),
-                            )).with_children(|inner| {
-                                inner.spawn((
-                                    Text::new("P2"),
-                                    TextFont { font_size: 24.0, ..default() },
-                                    TextColor(Color::WHITE),
-                                ));
-                            });
-                        });
-
-                        // Health section
-                        banner.spawn((
-                            Node {
-                                flex_direction: FlexDirection::Column,
-                                width: Val::Px(360.0),
-                                margin: UiRect::right(Val::Px(8.0)),
+                                width: Val::Px(450.0),
+                                flex_direction: FlexDirection::RowReverse,
+                                align_items: AlignItems::Start,
                                 ..default()
                             },
                             BackgroundColor(Color::NONE),
-                        )).with_children(|health_section| {
-                            // Name banner
-                            health_section.spawn((
-                                Node {
-                                    width: Val::Percent(100.0),
-                                    height: Val::Px(28.0),
-                                    justify_content: JustifyContent::FlexEnd,
-                                    align_items: AlignItems::Center,
-                                    padding: UiRect::horizontal(Val::Px(10.0)),
-                                    ..default()
-                                },
-                                BackgroundColor(BANNER_GOLD),
-                            )).with_children(|name_bar| {
-                                name_bar.spawn((
-                                    Text::new("SIMONE"),
-                                    TextFont { font_size: 18.0, ..default() },
-                                    TextColor(Color::srgb(0.15, 0.1, 0.05)),
-                                    PlayerNameText { player_id: PlayerID::Player2 },
-                                ));
-                            });
-
-                            // Health bar
-                            health_section.spawn((
-                                Node {
-                                    width: Val::Percent(100.0),
-                                    height: Val::Px(32.0),
-                                    border: UiRect::all(Val::Px(3.0)),
-                                    margin: UiRect::top(Val::Px(4.0)),
-                                    flex_direction: FlexDirection::RowReverse,
-                                    overflow: Overflow::clip(),
-                                    ..default()
-                                },
-                                BackgroundColor(HEALTH_BG),
-                                BorderColor(BANNER_DARK_GOLD),
-                                HealthBar { player_id: PlayerID::Player2 },
-                            )).with_children(|health_bg| {
-                                health_bg.spawn((
+                        ))
+                        .with_children(|banner| {
+                            // Portrait frame
+                            banner
+                                .spawn((
                                     Node {
-                                        width: Val::Percent(100.0),
-                                        height: Val::Percent(100.0),
+                                        width: Val::Px(70.0),
+                                        height: Val::Px(70.0),
+                                        border: UiRect::all(Val::Px(4.0)),
+                                        justify_content: JustifyContent::Center,
+                                        align_items: AlignItems::Center,
                                         ..default()
                                     },
-                                    BackgroundColor(HEALTH_RED),
-                                    HealthBarFill { player_id: PlayerID::Player2 },
-                                ));
-                            });
+                                    BackgroundColor(Color::srgb(0.1, 0.08, 0.05)),
+                                    BorderColor(BANNER_GOLD),
+                                ))
+                                .with_children(|portrait| {
+                                    portrait
+                                        .spawn((
+                                            Node {
+                                                width: Val::Px(58.0),
+                                                height: Val::Px(58.0),
+                                                justify_content: JustifyContent::Center,
+                                                align_items: AlignItems::Center,
+                                                ..default()
+                                            },
+                                            BackgroundColor(BANNER_DARK_GOLD),
+                                        ))
+                                        .with_children(|inner| {
+                                            inner.spawn((
+                                                Text::new("P2"),
+                                                TextFont {
+                                                    font_size: 24.0,
+                                                    ..default()
+                                                },
+                                                TextColor(Color::WHITE),
+                                            ));
+                                        });
+                                });
 
-                            // HP text
-                            health_section.spawn((
-                                Node {
-                                    width: Val::Percent(100.0),
-                                    justify_content: JustifyContent::FlexEnd,
-                                    margin: UiRect::top(Val::Px(2.0)),
-                                    ..default()
-                                },
-                                BackgroundColor(Color::NONE),
-                            )).with_children(|hp_row| {
-                                hp_row.spawn((
-                                    Text::new("129 HP"),
-                                    TextFont { font_size: 16.0, ..default() },
-                                    TextColor(TEXT_GOLD),
-                                    HealthText { player_id: PlayerID::Player2 },
-                                ));
-                            });
+                            // Health section
+                            banner
+                                .spawn((
+                                    Node {
+                                        flex_direction: FlexDirection::Column,
+                                        width: Val::Px(360.0),
+                                        margin: UiRect::right(Val::Px(8.0)),
+                                        ..default()
+                                    },
+                                    BackgroundColor(Color::NONE),
+                                ))
+                                .with_children(|health_section| {
+                                    // Name banner
+                                    health_section
+                                        .spawn((
+                                            Node {
+                                                width: Val::Percent(100.0),
+                                                height: Val::Px(28.0),
+                                                justify_content: JustifyContent::FlexEnd,
+                                                align_items: AlignItems::Center,
+                                                padding: UiRect::horizontal(Val::Px(10.0)),
+                                                ..default()
+                                            },
+                                            BackgroundColor(BANNER_GOLD),
+                                        ))
+                                        .with_children(|name_bar| {
+                                            name_bar.spawn((
+                                                Text::new("SIMONE"),
+                                                TextFont {
+                                                    font_size: 18.0,
+                                                    ..default()
+                                                },
+                                                TextColor(Color::srgb(0.15, 0.1, 0.05)),
+                                                PlayerNameText {
+                                                    player_id: PlayerID::Player2,
+                                                },
+                                            ));
+                                        });
+
+                                    // Health bar
+                                    health_section
+                                        .spawn((
+                                            Node {
+                                                width: Val::Percent(100.0),
+                                                height: Val::Px(32.0),
+                                                border: UiRect::all(Val::Px(3.0)),
+                                                margin: UiRect::top(Val::Px(4.0)),
+                                                flex_direction: FlexDirection::RowReverse,
+                                                overflow: Overflow::clip(),
+                                                ..default()
+                                            },
+                                            BackgroundColor(HEALTH_BG),
+                                            BorderColor(BANNER_DARK_GOLD),
+                                            HealthBar {
+                                                player_id: PlayerID::Player2,
+                                            },
+                                        ))
+                                        .with_children(|health_bg| {
+                                            health_bg.spawn((
+                                                Node {
+                                                    width: Val::Percent(100.0),
+                                                    height: Val::Percent(100.0),
+                                                    ..default()
+                                                },
+                                                BackgroundColor(HEALTH_RED),
+                                                HealthBarFill {
+                                                    player_id: PlayerID::Player2,
+                                                },
+                                            ));
+                                        });
+
+                                    // HP text
+                                    health_section
+                                        .spawn((
+                                            Node {
+                                                width: Val::Percent(100.0),
+                                                justify_content: JustifyContent::FlexEnd,
+                                                margin: UiRect::top(Val::Px(2.0)),
+                                                ..default()
+                                            },
+                                            BackgroundColor(Color::NONE),
+                                        ))
+                                        .with_children(|hp_row| {
+                                            hp_row.spawn((
+                                                Text::new("129 HP"),
+                                                TextFont {
+                                                    font_size: 16.0,
+                                                    ..default()
+                                                },
+                                                TextColor(TEXT_GOLD),
+                                                HealthText {
+                                                    player_id: PlayerID::Player2,
+                                                },
+                                            ));
+                                        });
+                                });
                         });
-                    });
                 });
         });
 }
@@ -353,10 +428,7 @@ fn update_health_text(
     }
 }
 
-fn show_winner(
-    mut commands: Commands,
-    fighters: Query<&Fighter>,
-) {
+fn show_winner(mut commands: Commands, fighters: Query<&Fighter>) {
     let winner = fighters
         .iter()
         .find(|f| f.health > 0.0)
@@ -397,7 +469,10 @@ fn show_winner(
                 .with_children(|container| {
                     container.spawn((
                         Text::new(winner_text),
-                        TextFont { font_size: 72.0, ..default() },
+                        TextFont {
+                            font_size: 72.0,
+                            ..default()
+                        },
                         TextColor(TEXT_GOLD),
                         WinnerText,
                         Node {
@@ -408,7 +483,10 @@ fn show_winner(
 
                     container.spawn((
                         Text::new("Press SPACE to restart"),
-                        TextFont { font_size: 28.0, ..default() },
+                        TextFont {
+                            font_size: 28.0,
+                            ..default()
+                        },
                         TextColor(Color::WHITE),
                     ));
                 });
