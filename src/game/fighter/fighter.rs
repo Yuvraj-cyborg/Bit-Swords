@@ -1,9 +1,9 @@
-use std::collections::HashMap;
-use bevy::prelude::*;
 use crate::game::{
     animation::animation::{Animation, Animator},
     game::{ArenaBounds, GameState},
 };
+use bevy::prelude::*;
+use std::collections::HashMap;
 
 const MOVE_SPEED: f32 = 250.0;
 const JUMP_FORCE: f32 = 500.0;
@@ -15,8 +15,7 @@ pub struct FighterPlugin;
 
 impl Plugin for FighterPlugin {
     fn build(&self, app: &mut App) {
-        app
-            .add_systems(OnEnter(GameState::Fighting), spawn_fighters)
+        app.add_systems(OnEnter(GameState::Fighting), spawn_fighters)
             .add_systems(
                 Update,
                 (
@@ -101,95 +100,125 @@ fn spawn_fighters(
     mut texture_atlas_layouts: ResMut<Assets<TextureAtlasLayout>>,
 ) {
     info!("Spawning fighters...");
-    
+
     // Create texture atlas layout for FreeKnight sprites (120x80)
     let layout = TextureAtlasLayout::from_grid(UVec2::new(120, 80), 10, 1, None, None);
     let texture_atlas_layout = texture_atlas_layouts.add(layout);
-    
+
     info!("Created texture atlas layout");
 
     // Setup animations - note: Animation uses 1-based indexing
     let mut animations = HashMap::new();
-    
+
     // Idle: 10 frames from _Idle.png
-    animations.insert("idle".to_string(), Animation {
-        start: 1,
-        end: 10,
-        frame_duration: 0.1,
-        looping: true,
-    });
-    
+    animations.insert(
+        "idle".to_string(),
+        Animation {
+            start: 1,
+            end: 10,
+            frame_duration: 0.1,
+            looping: true,
+        },
+    );
+
     // Run: 10 frames from _Run.png
-    animations.insert("run".to_string(), Animation {
-        start: 1,
-        end: 10,
-        frame_duration: 0.08,
-        looping: true,
-    });
-    
+    animations.insert(
+        "run".to_string(),
+        Animation {
+            start: 1,
+            end: 10,
+            frame_duration: 0.08,
+            looping: true,
+        },
+    );
+
     // Jump: 3 frames from _Jump.png
-    animations.insert("jump".to_string(), Animation {
-        start: 1,
-        end: 3,
-        frame_duration: 0.15,
-        looping: false,
-    });
-    
+    animations.insert(
+        "jump".to_string(),
+        Animation {
+            start: 1,
+            end: 3,
+            frame_duration: 0.15,
+            looping: false,
+        },
+    );
+
     // Attack: 4 frames from _Attack.png
-    animations.insert("attack".to_string(), Animation {
-        start: 1,
-        end: 4,
-        frame_duration: 0.1,
-        looping: false,
-    });
-    
+    animations.insert(
+        "attack".to_string(),
+        Animation {
+            start: 1,
+            end: 4,
+            frame_duration: 0.1,
+            looping: false,
+        },
+    );
+
     // Hit: 1 frame from _Hit.png
-    animations.insert("hit".to_string(), Animation {
-        start: 1,
-        end: 1,
-        frame_duration: 0.2,
-        looping: false,
-    });
-    
+    animations.insert(
+        "hit".to_string(),
+        Animation {
+            start: 1,
+            end: 1,
+            frame_duration: 0.2,
+            looping: false,
+        },
+    );
+
     // Death: 10 frames from _Death.png
-    animations.insert("death".to_string(), Animation {
-        start: 1,
-        end: 10,
-        frame_duration: 0.1,
-        looping: false,
-    });
-    
+    animations.insert(
+        "death".to_string(),
+        Animation {
+            start: 1,
+            end: 10,
+            frame_duration: 0.1,
+            looping: false,
+        },
+    );
+
     // Roll: 12 frames from _Roll.png
-    animations.insert("roll".to_string(), Animation {
-        start: 1,
-        end: 12,
-        frame_duration: 0.05,
-        looping: false,
-    });
-    
+    animations.insert(
+        "roll".to_string(),
+        Animation {
+            start: 1,
+            end: 12,
+            frame_duration: 0.05,
+            looping: false,
+        },
+    );
+
     // Dash: 2 frames from _Dash.png
-    animations.insert("dash".to_string(), Animation {
-        start: 1,
-        end: 2,
-        frame_duration: 0.1,
-        looping: false,
-    });
-    
+    animations.insert(
+        "dash".to_string(),
+        Animation {
+            start: 1,
+            end: 2,
+            frame_duration: 0.1,
+            looping: false,
+        },
+    );
+
     // Crouch: 1 frame from _Crouch.png
-    animations.insert("crouch".to_string(), Animation {
-        start: 1,
-        end: 1,
-        frame_duration: 0.1,
-        looping: true,
-    });
-    
+    animations.insert(
+        "crouch".to_string(),
+        Animation {
+            start: 1,
+            end: 1,
+            frame_duration: 0.1,
+            looping: true,
+        },
+    );
+
     // Slide: 2 frames from _Slide.png
-    animations.insert("slide".to_string(), Animation {
-        start: 1,
-        end: 2,
-        frame_duration: 0.1,
-        looping: false,
-    });
+    animations.insert(
+        "slide".to_string(),
+        Animation {
+            start: 1,
+            end: 2,
+            frame_duration: 0.1,
+            looping: false,
+        },
+    );
 
     // Spawn Player 1 (left side)
     info!("Spawning Player 1...");
@@ -202,8 +231,7 @@ fn spawn_fighters(
             }),
             ..Default::default()
         },
-        Transform::from_translation(Vec3::new(-250.0, 50.0, 1.0))
-            .with_scale(Vec3::splat(6.0)),
+        Transform::from_translation(Vec3::new(-250.0, 50.0, 1.0)).with_scale(Vec3::splat(6.0)),
         Fighter {
             player_id: PlayerID::Player1,
             facing_right: true,
@@ -221,7 +249,7 @@ fn spawn_fighters(
             active: false,
         },
     ));
-    
+
     info!("Spawned Player 1");
 
     // Spawn Player 2 (right side) - Use Colour2
@@ -236,8 +264,7 @@ fn spawn_fighters(
             flip_x: true,
             ..Default::default()
         },
-        Transform::from_translation(Vec3::new(250.0, 50.0, 1.0))
-            .with_scale(Vec3::splat(6.0)),
+        Transform::from_translation(Vec3::new(250.0, 50.0, 1.0)).with_scale(Vec3::splat(6.0)),
         Fighter {
             player_id: PlayerID::Player2,
             facing_right: false,
@@ -255,7 +282,7 @@ fn spawn_fighters(
             active: false,
         },
     ));
-    
+
     info!("Spawned both fighters!");
 }
 
@@ -265,12 +292,13 @@ fn handle_fighter_input(
 ) {
     for (mut fighter, mut _sprite) in fighters.iter_mut() {
         // Skip input if in hit stun, dead, or in a locked state
-        if fighter.state == FighterState::Hit 
+        if fighter.state == FighterState::Hit
             || fighter.state == FighterState::Dead
             || fighter.state == FighterState::Rolling
             || fighter.state == FighterState::Dashing
             || fighter.state == FighterState::Sliding
-            || !fighter.hit_stun.finished() {
+            || !fighter.hit_stun.finished()
+        {
             continue;
         }
 
@@ -352,7 +380,9 @@ fn handle_fighter_input(
 
         // Handle crouch and slide
         if crouch_pressed && fighter.is_grounded {
-            if fighter.velocity.x.abs() > MOVE_SPEED * 0.5 && fighter.state != FighterState::Crouching {
+            if fighter.velocity.x.abs() > MOVE_SPEED * 0.5
+                && fighter.state != FighterState::Crouching
+            {
                 // Slide when crouching while running
                 fighter.state = FighterState::Sliding;
                 fighter.slide_timer = Timer::from_seconds(0.4, TimerMode::Once);
@@ -366,29 +396,33 @@ fn handle_fighter_input(
         }
 
         // Handle movement (only if not in special state)
-        if fighter.state != FighterState::Attacking 
+        if fighter.state != FighterState::Attacking
             && fighter.state != FighterState::Crouching
             && fighter.state != FighterState::Dashing
             && fighter.state != FighterState::Rolling
-            && fighter.state != FighterState::Sliding {
+            && fighter.state != FighterState::Sliding
+        {
             fighter.velocity.x = move_input * MOVE_SPEED;
         }
 
         // Handle jumping
-        if jump_pressed && fighter.is_grounded 
-            && fighter.state != FighterState::Attacking 
-            && fighter.state != FighterState::Crouching {
+        if jump_pressed
+            && fighter.is_grounded
+            && fighter.state != FighterState::Attacking
+            && fighter.state != FighterState::Crouching
+        {
             fighter.velocity.y = JUMP_FORCE;
             fighter.is_grounded = false;
             fighter.state = FighterState::Jumping;
         }
 
         // Handle attacking
-        if attack_pressed 
-            && fighter.is_grounded 
+        if attack_pressed
+            && fighter.is_grounded
             && fighter.attack_cooldown.finished()
             && fighter.state != FighterState::Attacking
-            && fighter.state != FighterState::Crouching {
+            && fighter.state != FighterState::Crouching
+        {
             fighter.state = FighterState::Attacking;
             fighter.attack_cooldown.reset();
         }
@@ -445,7 +479,7 @@ fn apply_physics(
             transform.translation.y = bounds.ground;
             fighter.velocity.y = 0.0;
             fighter.is_grounded = true;
-            
+
             if fighter.state == FighterState::Jumping || fighter.state == FighterState::Falling {
                 fighter.state = FighterState::Idle;
             }
@@ -462,13 +496,14 @@ fn apply_physics(
         }
 
         // Update state based on velocity (only for movement states)
-        if fighter.state != FighterState::Attacking 
-            && fighter.state != FighterState::Hit 
+        if fighter.state != FighterState::Attacking
+            && fighter.state != FighterState::Hit
             && fighter.state != FighterState::Dead
             && fighter.state != FighterState::Dashing
             && fighter.state != FighterState::Rolling
             && fighter.state != FighterState::Sliding
-            && fighter.state != FighterState::Crouching {
+            && fighter.state != FighterState::Crouching
+        {
             if !fighter.is_grounded {
                 if fighter.velocity.y > 0.0 {
                     fighter.state = FighterState::Jumping;
@@ -516,8 +551,7 @@ fn update_fighter_animations(
             animator.animation = new_anim.to_string();
             sprite.image = asset_server.load(format!(
                 "FreeKnight_v1/{}/Outline/120x80_PNGSheets/{}",
-                color_folder,
-                sprite_path
+                color_folder, sprite_path
             ));
         }
     }
@@ -533,8 +567,16 @@ fn face_opponent(mut fighters: Query<(&mut Fighter, &Transform)>) {
         return;
     }
 
-    let p1_pos = positions.iter().find(|(id, _)| *id == PlayerID::Player1).unwrap().1;
-    let p2_pos = positions.iter().find(|(id, _)| *id == PlayerID::Player2).unwrap().1;
+    let p1_pos = positions
+        .iter()
+        .find(|(id, _)| *id == PlayerID::Player1)
+        .unwrap()
+        .1;
+    let p2_pos = positions
+        .iter()
+        .find(|(id, _)| *id == PlayerID::Player2)
+        .unwrap()
+        .1;
 
     for (mut fighter, _) in fighters.iter_mut() {
         match fighter.player_id {
@@ -548,9 +590,7 @@ fn face_opponent(mut fighters: Query<(&mut Fighter, &Transform)>) {
     }
 }
 
-fn check_animation_finished(
-    mut fighters: Query<(&mut Fighter, &Sprite, &Animator)>,
-) {
+fn check_animation_finished(mut fighters: Query<(&mut Fighter, &Sprite, &Animator)>) {
     for (mut fighter, sprite, animator) in fighters.iter_mut() {
         // Check if attack animation finished
         if fighter.state == FighterState::Attacking {
@@ -561,7 +601,7 @@ fn check_animation_finished(
                 }
             }
         }
-        
+
         // Check if hit stun finished
         if fighter.state == FighterState::Hit && fighter.hit_stun.finished() {
             fighter.state = FighterState::Idle;
