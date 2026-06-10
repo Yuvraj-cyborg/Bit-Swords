@@ -1,6 +1,6 @@
 use bevy::prelude::*;
 
-use crate::game::game::GamePlugin;
+use crate::game::GamePlugin;
 pub mod game;
 
 fn main() {
@@ -9,7 +9,7 @@ fn main() {
             DefaultPlugins
                 .set(WindowPlugin {
                     primary_window: Some(Window {
-                        title: String::from("Shadow vs Simone - Fighting Game"),
+                        title: String::from("Bit Swords"),
                         resolution: (1280.0, 720.0).into(),
                         ..Default::default()
                     }),
